@@ -26,4 +26,6 @@ public interface OutputService {
 
     // 既存の削除
     void delete(Long id);
+    // ★検索：タイトル部分一致。categoryId は null=全て、-1=お気に入り、>=1=カテゴリID
+    List<Output> search(int userId, String keyword, Integer categoryId);
 }

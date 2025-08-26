@@ -1,8 +1,8 @@
 /* ---------- Base ---------- */
-:root { --gap: 12px; --topbar-h: 72px; }
-html, body { margin: 0; padding: 0; }         /* ← 既定の8px余白を無効化 */
+:root { --gap: 12px; --topbar-h: 120px; }
+html, body { margin: 0; padding: 0; }        /* 既定の余白を無効化 */
 .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-.page-title { font-size: 24px; margin: 24px 0 12px; }
+.page-title { font-size: 48px; margin: 24px 0 12px; }
 .vstack-12 > * + * { margin-top: 12px; }
 .mt16 { margin-top: 16px; }
 
@@ -14,31 +14,42 @@ html, body { margin: 0; padding: 0; }         /* ← 既定の8px余白を無効
   border-bottom: 1px solid #e5e7eb;
   z-index: 10;
 }
+
+/* ヘッダー内の幅を固定（本文の .container と同じ基準） */
+.topbar-container {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* グリッドで左右等分＋中央ロゴを厳密中央に */
 .topbar-inner {
-  /* 絶対配置は使わず Grid で厳密中央 */
   display: grid;
-  grid-template-columns: 1fr auto 1fr;  /* 左余白/中央ロゴ/右余白 */
+  grid-template-columns: 1fr auto 1fr;  /* 左余白 / 中央ロゴ / 右余白 */
   align-items: center;
   gap: var(--gap);
   height: var(--topbar-h);              /* 高さを固定 */
   padding-block: 0;
 }
-.nav-left  { justify-self: start;  display:flex; align-items:center; gap:12px; }
-.brand     { justify-self: center; }      /* ← ロゴは常にど真ん中 */
-.nav-right { justify-self: end;    display:flex; align-items:center; gap:12px; }
+
+.nav-left  { justify-self: start; display:flex; align-items:center; gap:10px; }
+.brand     { justify-self: center; }     /* ロゴは常にど真ん中 */
+.nav-right { justify-self: end;   display:flex; align-items:center; gap:1px; }
 
 .brand-link{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 44px;
-  padding: 0 16px;
+  height: 75px;
+  padding: 0 35px;
   background: #22c55e;
-  border-radius: 12px;
-  font-weight: 700;
+  border-radius: 20px;
+  font-weight: 1000;
   color: #0f172a;
   text-decoration: none;
 }
+.brand-disabled { pointer-events: none; cursor: default; }
 
 /* テキストリンクと検索UIの高さを統一 */
 .btn-link{
@@ -51,11 +62,11 @@ html, body { margin: 0; padding: 0; }         /* ← 既定の8px余白を無効
   border-radius: 8px;
 }
 .btn-link:hover { background: #eef2ff; }
-
+btn, .btn-outline, .btn-primary, .btn-secondary, .icon-btn { cursor: pointer; }
 .search-box{ display:flex; align-items:center; gap:6px; }
 .search-box input{
   height: 34px;
-  width: 320px;
+  width: 240px;
   max-width: 40vw;
   padding: 0 10px;
   border: 1px solid #cbd5e1;
@@ -75,10 +86,10 @@ html, body { margin: 0; padding: 0; }         /* ← 既定の8px余白を無効
 
 /* ---------- Auth / Home ---------- */
 .login-shell, .home-shell { min-height: 100dvh; display: grid; place-items: center; }
-.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 6px 16px rgba(0,0,0,.05); padding: 20px; }
-.login-card { width: min(520px, 100%); }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 6px 16px rgb(192, 192, 192); padding: 20px; }
+.login-card { width: min(700px, 100%); }
 .field { display: grid; gap: 6px; }
-.field input { height: 40px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; width: 100%; }
+.field input { height: 50px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; width: 95%; }
 .error { color: #b91c1c; }
 .alert { border-radius: 10px; padding: 10px 12px; }
 .alert.info { background:#ecfeff; border:1px solid #bae6fd; color:#0c4a6e; }
@@ -123,3 +134,160 @@ html, body { margin: 0; padding: 0; }         /* ← 既定の8px余白を無効
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 @media (max-width: 960px) { .grid3 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; } }
+/* ===== Header layout guard (keep this at the very end) ===== */
+/* ====== Outputs New/Edit 用スコープ（フォーム全体に .form-output を付与）====== */
+/* 1) 横幅と段落の間隔を少しゆったりに */
+.form-output { display: grid; gap: 14px; }
+
+/* 2) 入力欄のサイズ感（ログインに影響させない） */
+.form-output .field { gap: 12px; }
+.form-output .field input,
+.form-output .field select { height: 1600px; font-size: 15px; }
+.form-output .field textarea { min-height: 120px; font-size: 15px; line-height: 1.6; }
+
+/* 3) 画像アップロード行：左（入力群）／右（プレビュー）で2カラム */
+.form-output .upload-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 320px);
+  gap: 16px;
+}
+/* 画面が狭い時は1カラム */
+@media (max-width: 840px) {
+  .form-output .upload-grid { grid-template-columns: 1fr; }
+}
+
+/* 4) プレビュー枠（NO IMAGEの箱） */
+.form-output .preview-box {
+  border: 1px solid #e5e7eb; border-radius: 12px; background: #fff;
+  display: grid; place-items: center; min-height: 176px; padding: 10px;
+}
+.form-output .preview-box img { max-width: 100%; max-height: 240px; object-fit: contain; display: block; }
+
+/* 5) 注意書き（※〜の行）を読みやすく */
+.form-output .note { color: #475569; font-size: 13px; line-height: 1.5; }
+
+/* 6) 下部のボタン行をそろえる */
+.form-output .form-actions { display: flex; gap: 12px; align-items: center; }
+
+/* === Output Detail: meta の文字サイズを上げる === */
+.meta{
+  font-size: 16px !important;   /* パネル全体のベースサイズ */
+  line-height: 2.0 !important;  /* 行間も少し広くして読みやすく */
+  margin-top: 20%;
+}
+
+/* ラベル側（「ジャンル：」「登録者：」など） */
+.meta .label{
+  font-size: 1.50em !important; /* = 16px（上の .meta に合わせて）*/
+  font-weight: 600 !important;
+  color: #334155 !important;    /* 少し濃くして視認性UP（任意） */
+}
+
+/* 値側（右列の文字）を少しだけ大きく＆強調 */
+.meta .row span:last-child{
+  font-size: 1.10em !important; /* だいたい 17〜18px */
+  font-weight: 600 !important;
+}
+
+/* ☆行のサイズ（任意） */
+.fav{ font-size: 1.70em !important; }
+
+/* 星ボタンのサイズ（任意・もっと大きくしたければ） */
+.btn-star{ font-size: 30px !important; }
+/* ===== Detail page tuning ===== */
+
+/* 左：本文(固定幅) / 右：メタ(固定幅) を中央寄せ */
+.wrap{
+  max-width: 1120px;
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 360px; /* 本文≈720px / メタ≈360px */
+  gap: 24px;
+  justify-content: center;                       /* グリッド自体を中央に */
+  align-items: start;
+}
+
+/* 右側のパネルを“画像と同じくらい”の高さに伸ばす */
+/*.meta{*/
+/*  align-self: stretch;*/
+/*  background:#fff;*/
+/*  border:1px solid #e5e7eb;*/
+/*  border-radius:12px;*/
+/*  padding:14px 16px;*/
+/*}*/
+
+/* 画像枠（見た目を揃えるだけ） */
+.media{
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  overflow:hidden;
+  background:#fafafa;
+}
+
+/* 本文ブロックをさらに中央・読みやすく */
+.body{
+  max-width: 680px;        /* 文章の行幅を狭めて中央に */
+  margin: 0 auto;
+  line-height: 1.9;
+}
+
+/* 見出しに帯の装飾 */
+.body h3{
+  margin: 28px 0 12px;
+  padding: 10px 12px;
+  background: #eaf2ff;
+  border-left: 4px solid #3b82f6;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* 概要・詳細の箱（pre-lineはHTML側に既にある） */
+.preline{
+  white-space: pre-line;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:16px 18px;
+}
+
+/* モバイル：1カラムに積む */
+@media (max-width: 1080px){
+  .wrap{ grid-template-columns: 1fr; }
+  .meta{ order: 2; }  /* 画像→本文→メタ の順に表示 */
+}
+/* === Detail：概要・詳細を左カラムいっぱいに === */
+.wrap .body{
+  max-width: none;   /* ← 680pxの制限を解除 */
+  width: 150%;       /* カラム幅いっぱい */
+  margin: 0;         /* 中央寄せを解除 */
+  padding: 0;        /* 余白が要らなければ */
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+/* 念のためボックスも100%に（幅計算を安定させる） */
+.wrap .body .preline,
+.wrap .body h3{
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 19px;
+}
+
+
+.form-output textarea {
+  min-height: 200px;      /* デフォルト高さ */
+  font-size: 30px;
+  line-height: 1.8;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;       /* ユーザーが縦にだけ伸縮できる */
+}
+
+/* 個別に差をつけたい場合（任意） */
+textarea[name="summary"], textarea#summary {
+  min-height: 220px;
+}
+textarea[name="detail"], textarea#detail {
+  min-height: 360px;
+}

@@ -3,30 +3,12 @@
 <head>
   <meta charset="UTF-8"/>
   <title>アウトプット一覧</title>
-  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v=${#dates.createNow().time})}"/>
 </head>
 <body>
 
 <!-- ===== Topbar ===== -->
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="topbar-left">
-      <a th:href="@{/outputs}" class="btn btn-outline">Home</a>
-      <form th:action="@{/outputs}" method="get" style="display:flex; gap:6px;">
-        <input class="input" type="text" name="keyword" placeholder="キーワードで検索"
-               th:value="${keyword}">
-        <select class="input" name="categoryId">
-          <option value="" th:selected="${categoryId == null}">すべて</option>
-          <option th:each="c: ${categories}"
-                  th:value="${c.id}"
-                  th:text="${c.name}"
-                  th:selected="${categoryId != null and categoryId == c.id}">カテゴリ</option>
-        </select>
-        <button class="btn" type="submit">検索</button>
-      </form>
-    </div>
-
-    <div class="brand">OutputManager</div>
+<div th:replace="~{fragments/header :: body}"></div>
 
     <div class="topbar-right">
       <!-- ここはコントローラに合わせて /outputs/new -->

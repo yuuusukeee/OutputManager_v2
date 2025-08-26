@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <title th:text="${pageTitle != null ? pageTitle : ( ${#fields.hasErrors()} ? 'アウトプット編集' : 'アウトプット登録' )}">アウトプット登録・編集</title>
-  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
-  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v=${#dates.createNow().time})}"/>
   <style>
     .preview-box { width: 240px; }
     .preview-box img { width:100%; height:160px; object-fit:cover; border-radius:8px; display:block; border:1px solid #e5e7eb; }

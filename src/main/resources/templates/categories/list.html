@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <title>アウトプット一覧</title>
-  <link rel="stylesheet" th:href="@{/css/app.css(v=${#dates.createNow().time})}" />
+  <link rel="stylesheet" th:href="@{/css/app.css(v=${#dates.createNow().time})}"/>
 </head>
 <body>
+	<div th:replace="~{fragments/header :: body}"></div>
 
 <div class="container-narrow">
 

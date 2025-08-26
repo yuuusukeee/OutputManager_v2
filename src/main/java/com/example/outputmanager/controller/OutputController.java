@@ -1,4 +1,3 @@
-
 package com.example.outputmanager.controller;
 
 import java.io.InputStream;
@@ -46,14 +45,50 @@ public class OutputController {
     @Value("${app.upload.dir:./uploads/images}")
     private String uploadDir; // ★画像の物理保存先（WebConfigと同じ値）
 
-    /** 一覧トップ（最近/お気に入り/カテゴリごと） */
+    /** 一覧トップ（最近/お気に入り/カテゴリごと + 検索対応） */
     @GetMapping("/outputs")
-    public String outputs(Model model, HttpSession session) {
+    public String outputs(Model model,
+                          HttpSession session,
+                          @RequestParam(value = "keyword", required = false) String keyword,
+                          @RequestParam(value = "categoryId", required = false) String categoryIdParam) {
         Integer uid = (Integer) session.getAttribute("loginUserId");
         if (uid == null) {
             return "redirect:/login";
         }
 
+        // ===== 検索パラメータの有無で分岐（パラメータが1つでも来たら検索モード）=====
+        boolean hasKeywordParam   = keyword != null;
+        boolean hasCategoryParam  = categoryIdParam != null;
+
+        // 画面のカテゴリプルダウン用（検索フォームがある場合に使う）
+        model.addAttribute("categories", categoryService.findAll());
+
+        if (hasKeywordParam || hasCategoryParam) {
+            // categoryId の解釈：null=全て、"-1"=お気に入り、"__NULL__"=全て、数字=カテゴリID
+            Integer categoryId = parseCategoryId(categoryIdParam);
+
+            // そのまま検索
+            List<Output> results = outputService.search(uid, keyword, categoryId);
+
+            // 画面に返す（テンプレ側で searchItems があれば結果セクションを出す想定）
+            model.addAttribute("searchItems", results);
+            model.addAttribute("keyword", keyword == null ? "" : keyword);
+            model.addAttribute("categoryId", categoryIdParam);
+
+            // 既存のセクションもそのまま出す（崩さない）
+            model.addAttribute("recent", outputService.findRecentByUser(uid, 10));
+            model.addAttribute("favorites", favoriteService.findOutputsByUser(uid));
+            List<Output> learnList = outputService.findByUserAndCategory(uid, "学習");
+            model.addAttribute("learn", learnList);
+            model.addAttribute("learning", learnList);
+            model.addAttribute("health", outputService.findByUserAndCategory(uid, "健康"));
+            model.addAttribute("work",   outputService.findByUserAndCategory(uid, "仕事"));
+            model.addAttribute("life",   outputService.findByUserAndCategory(uid, "生活"));
+
+            return "outputs/index";
+        }
+
+        // ===== 通常表示（従来どおり）=====
         // ★最近10件
         model.addAttribute("recent", outputService.findRecentByUser(uid, 10));
         // ★お気に入り
@@ -305,5 +340,16 @@ public class OutputController {
 
         // 画面/DBに入れる公開パス
         return "/img/uploads/" + filename;
+    }
+
+    // ===== ユーティリティ：categoryId 文字列 → Integer に解釈 =====
+    private static Integer parseCategoryId(String raw) {
+        if (raw == null || raw.isBlank() || "__NULL__".equals(raw)) return null; // 全て
+        try {
+            int val = Integer.parseInt(raw.trim());
+            return val; // -1=お気に入り, 1以上=カテゴリID
+        } catch (NumberFormatException e) {
+            return null; // 不正値は「全て」扱いにフォールバック
+        }
     }
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <title>アウトプット一覧</title>
-  <link rel="stylesheet" th:href="@{/css/app.css}"/>
+  <link rel="stylesheet" th:href="@{/css/app.css(v=${#dates.createNow().time})}"/>
   <style>
     .section { margin: 24px auto; max-width: 1120px; }
     .section h2 { margin: 0 0 8px; font-size: 1.15rem; }
@@ -25,6 +25,28 @@
   <div th:replace="~{fragments/header :: body}"></div>
 
   <main>
+    <!-- ▼メインの検索フォームは削除済み。検索はヘッダーのみ。 -->
+
+    <!-- 検索結果（ヘッダーから keyword を投げると searchItems が詰まる想定） -->
+    <section class="section" th:if="${searchItems != null}">
+      <h2>検索結果</h2>
+      <div class="rail" th:if="${!#lists.isEmpty(searchItems)}">
+        <a class="card" th:each="o : ${searchItems}" th:href="@{/outputs/{id}(id=${o.id})}">
+          <div class="thumb-wrap">
+            <img class="thumb"
+                 loading="lazy"
+                 th:alt="${o.title}"
+                 th:attr="data-icon=${o.icon},data-vurl=${o.videoUrl}"
+                 th:src="@{/img/placeholder.png}"
+                 onerror="this.onerror=null;this.src='/img/placeholder.png'">
+            <div class="play" th:if="${o.videoUrl != null and !#strings.isEmpty(o.videoUrl)}"></div>
+          </div>
+          <div class="meta"><div class="title" th:text="${#strings.abbreviate(o.title,15)}">タイトル</div></div>
+        </a>
+      </div>
+      <div class="empty" th:if="${#lists.isEmpty(searchItems)}">該当するデータがありません。</div>
+    </section>
+
     <!-- 最近のアウトプット -->
     <section class="section" th:if="${recent != null}">
       <h2>最近のアウトプット</h2>
@@ -64,24 +86,25 @@
       <div class="empty" th:if="${#lists.isEmpty(favorites)}">データがありません。</div>
     </section>
 
-	<!-- 学習 -->
-	<section class="section" th:if="${learn != null}">
-	  <h2>学習</h2>
-	  <div class="rail" th:if="${!#lists.isEmpty(learn)}">
-	    <a class="card" th:each="o : ${learn}" th:href="@{/outputs/{id}(id=${o.id})}">
-	      <div class="thumb-wrap">
-	        <img class="thumb" loading="lazy"
-	             th:alt="${o.title}"
-	             th:attr="data-icon=${o.icon},data-vurl=${o.videoUrl}"
-	             th:src="@{/img/placeholder.png}"
-	             onerror="this.onerror=null;this.src='/img/placeholder.png'">
-	        <div class="play" th:if="${o.videoUrl != null and !#strings.isEmpty(o.videoUrl)}"></div>
-	      </div>
-	      <div class="meta"><div class="title" th:text="${#strings.abbreviate(o.title,15)}">タイトル</div></div>
-	    </a>
-	  </div>
-	  <div class="empty" th:if="${#lists.isEmpty(learn)}">データがありません。</div>
-	</section>
+    <!-- 学習 -->
+    <section class="section" th:if="${learn != null}">
+      <h2>学習</h2>
+      <div class="rail" th:if="${!#lists.isEmpty(learn)}">
+        <a class="card" th:each="o : ${learn}" th:href="@{/outputs/{id}(id=${o.id})}">
+          <div class="thumb-wrap">
+            <img class="thumb" loading="lazy"
+                 th:alt="${o.title}"
+                 th:attr="data-icon=${o.icon},data-vurl=${o.videoUrl}"
+                 th:src="@{/img/placeholder.png}"
+                 onerror="this.onerror=null;this.src='/img/placeholder.png'">
+            <div class="play" th:if="${o.videoUrl != null and !#strings.isEmpty(o.videoUrl)}"></div>
+          </div>
+          <div class="meta"><div class="title" th:text="${#strings.abbreviate(o.title,15)}">タイトル</div></div>
+        </a>
+      </div>
+      <div class="empty" th:if="${#lists.isEmpty(learn)}">データがありません。</div>
+    </section>
+
     <!-- 健康 -->
     <section class="section" th:if="${health != null}">
       <h2>健康</h2>

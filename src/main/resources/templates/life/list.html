@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8"/>
   <title>生活</title>
-  <link rel="stylesheet" th:href="@{/css/app.css}"/>
+  <link rel="stylesheet" th:href="@{/css/app.css(v=${#dates.createNow().time})}"/>
   <style>
-    .container{max-width:1120px;margin:24px auto}
+	.page-container{max-width:1120px;margin:24px auto}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
     @media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:640px){.grid{grid-template-columns:1fr}}
@@ -24,7 +24,7 @@
 </head>
 <body>
   <div th:replace="~{fragments/header :: body}"></div>
-  <main class="container">
+  <main class="container page-container">
     <h2 class="section-title">生活</h2>
 
     <p class="empty" th:if="${items == null or #lists.isEmpty(items)}">データがありません。</p>

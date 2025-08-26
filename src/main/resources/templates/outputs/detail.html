@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <title th:text="${output.title}">Output Detail</title>
-  <link rel="stylesheet" th:href="@{/css/app.css}"/>
+  <link rel="stylesheet" th:href="@{/css/app.css(v=${#dates.createNow().time})}"/>
   <style>
     .wrap{max-width:1120px;margin:24px auto;display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
     @media(max-width:768px){.wrap{grid-template-columns:1fr}}
