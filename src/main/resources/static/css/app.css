@@ -62,7 +62,7 @@ html, body { margin: 0; padding: 0; }        /* 既定の余白を無効化 */
   border-radius: 8px;
 }
 .btn-link:hover { background: #eef2ff; }
-btn, .btn-outline, .btn-primary, .btn-secondary, .icon-btn { cursor: pointer; }
+.btn, .btn-outline, .btn-primary, .btn-secondary, .icon-btn { cursor: pointer; }
 .search-box{ display:flex; align-items:center; gap:6px; }
 .search-box input{
   height: 34px;
